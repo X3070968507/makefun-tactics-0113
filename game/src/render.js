@@ -333,9 +333,9 @@ function drawTurnStrip(ctx, view, t) {
     ctx.strokeStyle = isActive ? GOLD : unit.side === 'player' ? 'rgba(120,170,240,0.7)' : 'rgba(240,130,110,0.7)';
     ctx.lineWidth = isActive ? 2.5 : 1.2; ctx.stroke();
     if (unit.acted && !isActive) { ctx.fillStyle = 'rgba(10,8,16,0.55)'; rr(ctx, x + 3, 68, chipW - 6, 44, 9); ctx.fill(); }
-    drawFigure(ctx, unit, x + 16, 109, 30, t, { dim: unit.acted && !isActive });
+    drawFigure(ctx, unit, x + 14, 109, 29, t, { dim: unit.acted && !isActive });
     const label = unit.name.replace(/^Ser |^Sister |^Mother |^The /, '').split(' ')[0];
-    text(ctx, label, x + 31, 86, 11.5, isActive ? GOLD : INK, 'left', isActive ? '700' : '400');
+    text(ctx, label, x + 33, 86, 11.5, isActive ? GOLD : INK, 'left', isActive ? '700' : '400');
     // hp mini bar
     ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(x + 31, 92, chipW - 40, 6);
     ctx.fillStyle = unit.hp / unit.maxHp > 0.35 ? '#7ec850' : '#e04f39';
